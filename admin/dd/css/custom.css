@@ -1,0 +1,609 @@
+/* ==========================================================================
+   SYSTEM GLOBAL CONFIGURATION (:ROOT VARIABLES)
+   ========================================================================== */
+:root {
+  /* Tông màu Đen - Vàng chủ đạo của Sidebar */
+  --sidebar-bg: #000000;
+  --gold-primary: #ffd700;
+  --gold-soft: #f1c40f;
+
+  /* Tông Đỏ Thương hiệu IELTS Fighter ứng dụng cho Table/Card Header */
+  --primary-color: #e74a3b;
+  --primary-gradient-start: #af1e2d; /* Đỏ nhung IELTS Fighter */
+  --primary-gradient-end: #80111a;
+  --focus-shadow-color: rgba(231, 74, 59, 0.25);
+
+  /* Các tông màu phụ trợ trạng thái */
+  --purple-system: #7c3aed;
+  --warning-grad-start: #f6c23e;
+  --warning-grad-end: #dda20a;
+  --success-grad-start: #1cc88a;
+  --success-grad-end: #13855c;
+  --dark-grad-start: #5a5c69;
+  --dark-grad-end: #373840;
+
+  --text-label-color: #4a5568;
+}
+
+/* ==========================================================================
+   1. SIDEBAR (BLACK & GOLD STYLE)
+   ========================================================================== */
+.bg-custom-sidebar {
+  background: var(--sidebar-bg) !important;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5) !important;
+}
+
+.sidebar .sidebar-brand {
+  color: var(--gold-primary) !important;
+  font-weight: 700;
+}
+
+.sidebar .sidebar-brand .sidebar-brand-icon i {
+  color: var(--gold-primary) !important;
+}
+
+.sidebar-dark .nav-item .nav-link {
+  color: var(--gold-soft) !important;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out !important;
+}
+
+.sidebar-dark .nav-item .nav-link i {
+  color: var(--gold-primary) !important;
+}
+
+.sidebar-dark .nav-item .nav-link:hover {
+  background: rgba(255, 215, 0, 0.15) !important;
+  color: #ffffff !important;
+  transform: translateX(5px);
+}
+
+.sidebar-dark .nav-item .nav-link:hover i {
+  color: #ffffff !important;
+}
+
+.sidebar-dark .nav-item.active .nav-link {
+  color: var(--gold-primary) !important;
+  font-weight: bold !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-left: 4px solid var(--gold-primary);
+}
+
+.sidebar-dark .sidebar-heading {
+  color: #777777 !important;
+}
+
+.sidebar-dark .sidebar-divider {
+  border-top: 1px solid #222222 !important;
+}
+
+/* ==========================================================================
+   2. TOPBAR & USER COMPONENT
+   ========================================================================== */
+.custom-topbar {
+  background: #fff;
+  border-radius: 10px;
+  margin: 10px;
+  padding: 5px 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.username {
+  font-weight: 600;
+  color: #333;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--purple-system);
+  transition: 0.3s;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+}
+
+.dropdown-menu {
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item:hover {
+  background: #f1f5f9;
+  padding-left: 20px;
+}
+
+/* ==========================================================================
+   3. GLOBAL INPUT & FORM CONTROL FIX (ĐÃ ĐỒNG BỘ CHIỀU CAO CHUẨN)
+   ========================================================================== */
+.form-control,
+.form-select {
+  border-radius: 10px !important;
+  padding: 0.5rem 1rem !important;
+  border: 1px solid #d1d3e2 !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  line-height: 1.5 !important;
+  font-size: 0.95rem !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control-sm {
+  border-radius: 8px !important;
+  padding: 0.25rem 0.75rem !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  font-size: 0.85rem !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 0.2rem var(--focus-shadow-color) !important;
+}
+
+.input-group-text {
+  min-height: 42px;
+  border-radius: 0 10px 10px 0;
+}
+
+label,
+.custom-label {
+  font-weight: 700;
+  color: var(--text-label-color);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.checkbox-lg {
+  transform: scale(1.4);
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. SYSTEM TABLES (GLOBAL & SCROLL STICKY)
+   ========================================================================== */
+.table {
+  border-radius: 10px;
+  margin-bottom: 0;
+}
+
+.table thead th,
+.table thead.thead-light th,
+.table thead.thead-dark th {
+  background: linear-gradient(
+    45deg,
+    var(--primary-gradient-start),
+    var(--primary-gradient-end)
+  ) !important;
+  color: #fff !important;
+  text-align: center;
+  font-weight: bold;
+  border: none;
+  vertical-align: middle;
+}
+
+.table td,
+.table th {
+  vertical-align: middle !important;
+  text-align: center;
+}
+
+.table tbody tr:hover {
+  background: #fff0f2 !important;
+  transition: 0.2s;
+}
+
+/* Khung cuộn dữ liệu chống tràn */
+.table-scroll {
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e3e6f0;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 50 !important;
+  background: linear-gradient(
+    45deg,
+    var(--primary-gradient-start),
+    var(--primary-gradient-end)
+  ) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom Table cho module giao đề */
+.table-custom th {
+  background-color: #f8f9fc !important;
+  color: #4a5568 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e3e6f0;
+}
+
+/* Fix ma trận điểm danh lớp học (Sticky Columns) */
+.sticky-col-1 {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 20 !important;
+}
+
+.sticky-col-2 {
+  position: sticky !important;
+  left: 210px !important;
+  z-index: 20 !important;
+}
+
+th.sticky-col-1,
+th.sticky-col-2 {
+  background-color: #f1f3f9 !important;
+  color: #333 !important;
+}
+
+td.sticky-col-1,
+td.sticky-col-2 {
+  background-color: #ffffff !important;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   5. CARDS MODULE & LAYOUT (STUDY4 CUSTOM)
+   ========================================================================== */
+.study4-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+  overflow: hidden;
+}
+
+.study4-header-danger {
+  background: linear-gradient(
+    135deg,
+    var(--primary-gradient-start) 0%,
+    var(--primary-gradient-end) 100%
+  );
+  padding: 1.25rem 1.5rem;
+}
+
+.study4-header-warning {
+  background: linear-gradient(
+    135deg,
+    var(--warning-grad-start) 0%,
+    var(--warning-grad-end) 100%
+  );
+  padding: 1.25rem 1.5rem;
+}
+
+.study4-header-success {
+  background: linear-gradient(
+    135deg,
+    var(--success-grad-start) 0%,
+    var(--success-grad-end) 100%
+  );
+  padding: 1.25rem 1.5rem;
+}
+
+.study4-header-dark {
+  background: linear-gradient(
+    135deg,
+    var(--dark-grad-start) 0%,
+    var(--dark-grad-end) 100%
+  );
+  padding: 1.25rem 1.5rem;
+}
+
+.card-footer .btn-danger {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+.card-footer .btn-danger:hover {
+  filter: brightness(90%);
+}
+
+.custom-card {
+  border: none !important;
+  border-radius: 16px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #ffffff;
+}
+.custom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Layout Core Wrapper */
+.page-wrapper {
+  height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+}
+.page-header {
+  flex-shrink: 0;
+}
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   6. UI BUTTONS & BADGES
+   ========================================================================== */
+.btn {
+  border-radius: 8px;
+  transition: 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-study4 {
+  border-radius: 10px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 700;
+}
+.btn-xs {
+  padding: 0.25rem 0.4rem;
+  font-size: 0.75rem;
+  border-radius: 0.15rem;
+}
+
+/* Ép đè hệ thống màu sắc bằng biến màu tím sang trọng theo cấu hình */
+.bg-primary,
+.btn-primary {
+  background-color: var(--purple-system) !important;
+  background-image: none !important;
+  border-color: var(--purple-system) !important;
+}
+.text-primary {
+  color: var(--purple-system) !important;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.style-badge {
+  font-size: 0.65rem !important;
+}
+
+.badge-soft-primary {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+.badge-soft-success {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+.badge-soft-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+.badge-soft-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* ==========================================================================
+   7. CALENDAR / LỊCH HỌC MANAGEMENT
+   ========================================================================== */
+.calendar-table {
+  table-layout: fixed;
+  background: #fff;
+  border-collapse: collapse;
+}
+.calendar-table td {
+  height: 140px;
+  vertical-align: top;
+  width: 14.28%;
+  position: relative;
+  padding: 5px !important;
+  border: 1px solid #dee2e6;
+}
+.calendar-table td.today-cell {
+  background-color: #fff3cd !important;
+}
+.day-number {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #444;
+}
+.class-item {
+  font-size: 10px;
+  background: #ffffff;
+  color: #333;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 4px;
+  padding: 4px 2px 4px 6px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.class-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+.class-item .room-tag {
+  font-style: italic;
+  color: #64748b;
+  font-size: 9px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 2px;
+}
+.class-item .del-btn {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  color: #ef4444;
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 10;
+}
+.class-item.class-passed {
+  background: #2e7d32 !important;
+  color: #ffffff !important;
+  border: 1px solid #1b5e20;
+}
+.class-item.class-passed .room-tag {
+  color: #c8e6c9 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.class-item.class-passed .del-btn {
+  color: #ffcdd2 !important;
+}
+.btn-add-day {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  padding: 0 8px;
+  font-size: 14px;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   8. QUICK VIEW & MODULE EXAM EDITING
+   ========================================================================== */
+.quick-view {
+  border-radius: 10px;
+}
+.quick-view #quickViewBody {
+  display: none;
+}
+.quick-view.active #quickViewBody {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  padding: 15px 5px;
+}
+#quickViewBody input {
+  background: #f8fafc !important;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+#quickViewBody input:hover {
+  border-color: #94a3b8;
+  background: #ffffff !important;
+}
+
+.passage-item {
+  border-left: 5px solid var(--primary-color);
+  border-radius: 10px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.passage-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.box-review-noi-dung {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+}
+.img-response-table img {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 90px;
+  object-fit: contain;
+  display: block;
+  margin-top: 5px;
+}
+
+/* ==========================================================================
+   9. FIX GIAO DIỆN HIỂN THỊ ĐỀ THI & SỐ CÂU (STUDENT EXAM VIEW)
+   ========================================================================== */
+.wrapper-cau-hoi-thi {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.lbl-noi-dung-tong {
+  order: 1;
+  margin-bottom: 15px;
+  padding: 6px 10px;
+  color: #495057;
+  border: 1px dashed #ced4da;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-style: italic;
+  width: 100%;
+}
+.lbl-tieu-de-cau-hoi {
+  order: 2;
+  margin-top: 5px;
+  font-weight: 600;
+  color: #212529;
+  background-color: #ebf3fe;
+  padding: 8px 12px;
+  border-left: 4px solid #007bff;
+  border-radius: 0 4px 4px 0;
+}
+.d-flex.align-items-start,
+.question-box-item {
+  position: relative !important;
+}
+/* Trả về margin hợp lý cho số câu hỏi (Tránh đẩy vỡ dòng 140px cực đoan cũ) */
+.question-box-item .badge-number-style,
+.question-number-circle {
+  margin-top: 5px !important;
+}
+.small-ans {
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   10. MODULE CHẤM ĐIỂM TỰ LUẬN VỚI TRỢ LÝ AI & FOOTER
+   ========================================================================== */
+.ai-btn-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+.ai-btn-gradient:hover {
+  color: white;
+  opacity: 0.9;
+  box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+}
+.ai-response-box {
+  background-color: #f8f9fc;
+  border-left: 4px solid #667eea;
+}
+
+/*------------------đổi màu nút thêm----------*/
+/* Đổi màu riêng cho nút thêm mới (.btn-success) */
+.btn-success {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+/* Hiệu ứng khi di chuột vào nút */
+.btn-success:hover {
+  background-color: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+  color: #ffffff !important;
+}

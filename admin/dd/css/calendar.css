@@ -1,0 +1,191 @@
+/* css/calendar.css */
+.calendar-container {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+.calendar-header-day {
+  font-weight: 700;
+  color: #6c757d;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 600;
+  color: var(--dark-color);
+  transition: 0.2s;
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border: 1px solid #edf2f7;
+}
+.calendar-day:hover {
+  background: #f1f3f5;
+  cursor: pointer;
+  border-color: #cbd5e1;
+}
+.calendar-day.empty {
+  background: transparent;
+  cursor: default;
+  border: none;
+}
+
+/* Highlight ngày hiện tại */
+.calendar-day.today {
+  border: 2px solid var(--primary-color);
+  background: #fff5f5;
+}
+.calendar-day.today .day-number {
+  color: var(--primary-color);
+  font-weight: 800;
+}
+
+.day-number {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  width: 100%;
+  text-align: right;
+  color: #4a5568;
+}
+
+/* Nhãn hiển thị chung */
+.lesson-badge {
+  color: white;
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 4px;
+  font-weight: 500;
+  display: block;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  text-decoration: none; /* Bỏ gạch chân khi chuyển thành thẻ thẻ link a */
+}
+
+/* Nhãn Lịch học */
+.lesson-badge.has-schedule {
+  background-color: #e12d2d;
+}
+
+/* Nhãn Lịch thi kiểm tra */
+.lesson-badge.has-exam {
+  background-color: #0d6efd;
+  border-left: 3px solid #0046b8;
+  transition: transform 0.1s ease;
+}
+.lesson-badge.has-exam:hover {
+  background-color: #0b5ed7;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Nhãn bài thi ĐÃ LÀM HOÀN THÀNH (Màu xanh lá nhẹ nhàng thanh lịch) */
+.lesson-badge.has-completed {
+  background-color: #198754;
+  border-left: 3px solid #0f5132;
+  transition: transform 0.1s ease;
+}
+.lesson-badge.has-completed:hover {
+  background-color: #157347;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* lich_hocvien.css - Style cho giao diện lịch học viên */
+:root {
+  --primary-color: #e12d2d;
+  --dark-color: #2b2d42;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #f8f9fa;
+}
+
+.text-brand {
+  color: var(--primary-color);
+}
+
+.filter-box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 3px;
+  background: var(--primary-color);
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* FIX BẮT BUỘC: Ô lịch co giãn động tự do khi chứa nhiều đề thi cùng ngày */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.calendar-day {
+  min-height: 130px !important;
+  height: auto !important;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* FIX BẮT BUỘC: Badge tự xuống hàng, không bị khuất text */
+.lesson-badge {
+  display: block !important;
+  width: 100%;
+  text-decoration: none;
+  font-size: 11px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  word-break: break-word;
+  white-space: normal !important;
+  line-height: 1.3;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.lesson-badge:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  transition: all 0.15s ease;
+}

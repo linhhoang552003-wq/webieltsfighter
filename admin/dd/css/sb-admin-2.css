@@ -1,0 +1,37 @@
+/* ===== SIDEBAR ĐEN - VÀNG ===== */
+
+/* nền */
+.bg-gradient-royal-black {
+  background: #000;
+}
+
+/* logo */
+.sidebar-brand-text {
+  color: #ffd700 !important;
+}
+
+.sidebar-brand-icon i {
+  color: #ffd700 !important;
+}
+
+/* menu */
+.sidebar-dark .nav-link {
+  color: #f1c40f !important;
+}
+
+/* icon */
+.sidebar-dark .nav-link i {
+  color: #ffd700 !important;
+}
+
+/* hover */
+.sidebar-dark .nav-link:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: #fff !important;
+}
+
+/* active */
+.sidebar-dark .nav-item.active .nav-link {
+  color: #ffd700 !important;
+  font-weight: bold;
+}
